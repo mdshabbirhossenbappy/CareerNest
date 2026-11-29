@@ -112,6 +112,7 @@ module.exports = async function handler(req, res) {
         departments = await repo.findAll(false, { useCache: false });
       }
 
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
       return sendJson(res, 200, true, { departments: sortAndDedupeDepartments(departments) }, null);
     }
 
